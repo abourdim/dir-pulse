@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DirPulse — Tutorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{font-family:'IBM Plex Sans',sans-serif;background:#FAF6F0;color:#2C2418;max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.7}.bismillah{text-align:center;font-family:'Amiri',serif;font-size:22px;font-weight:700;color:#8B7355;margin-bottom:30px}h1{font-size:28px;color:#C49A6C;margin-bottom:8px}h2{font-size:18px;color:#A0522D;margin-top:32px;margin-bottom:12px}.subtitle{color:#6B5D4F;font-size:14px;margin-bottom:40px}p{color:#6B5D4F;font-size:14px;margin-bottom:14px}code{font-family:'IBM Plex Mono',monospace;background:#F0EBE3;padding:2px 6px;border-radius:3px;font-size:13px}pre{background:#F0EBE3;padding:14px 18px;border-radius:6px;overflow-x:auto;margin-bottom:16px;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.6}.step{display:flex;gap:14px;margin-bottom:20px}.step-num{width:30px;height:30px;background:#C49A6C;color:#FAF6F0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}.step-content{flex:1}.step-title{font-weight:700;font-size:15px;color:#2C2418;margin-bottom:4px}.step-desc{color:#6B5D4F;font-size:14px}strong{color:#2C2418}</style></head><body>
+<div class="bismillah">بسم الله الرحمن الرحيم</div>
+<h1>Getting Started Tutorial</h1><div class="subtitle">DirPulse v1.6 — Complete Guide</div>
+
+<h2>1. Installation</h2>
+<div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Install dependencies</div><pre>cd DirPulse/backend
+pip install -r requirements.txt</pre><div class="step-desc">This installs FastAPI, watchdog, and paramiko (for SSH).</div></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Start the server</div><pre>python server.py</pre><div class="step-desc">Opens on <code>http://localhost:8000</code>. Use <code>python server.py 9000</code> for a custom port.</div></div></div>
+
+<h2>2. Local Monitoring</h2>
+<div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Add a directory</div><div class="step-desc">Click <strong>+</strong> next to "📁 Directories". Enter a full path. Give it a label. Click <strong>Add</strong>.</div></div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Pin a file</div><div class="step-desc">Click <strong>+</strong> next to "📌 Pinned Files". Enter a file path. This force-watches the file regardless of which directories are monitored.</div></div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Explore views</div><div class="step-desc">Click a directory in the sidebar to see it. Use the 9 tabs: <strong>Tree, Table, Log, Diff, Tail, 🕔, 🔥, 💾, 📈</strong>.</div></div></div>
+
+<h2>3. Diff & Tail</h2>
+<div class="step"><div class="step-num">6</div><div class="step-content"><div class="step-title">View file diffs</div><div class="step-desc">Double-click any file in Tree view, or go to the <strong>Diff</strong> tab. DirPulse captures text file versions on modification and shows side-by-side changes.</div></div></div>
+<div class="step"><div class="step-num">7</div><div class="step-content"><div class="step-title">Stream file content</div><div class="step-desc">Go to <strong>Tail</strong> tab, select a file or type a path. Content streams live via WebSocket.</div></div></div>
+
+<h2>4. Visualizations</h2>
+<div class="step"><div class="step-num">8</div><div class="step-content"><div class="step-title">Activity heatmap</div><div class="step-desc"><strong>🔥</strong> tab: shows which subdirectories have the most events. Warmer colors = more activity.</div></div></div>
+<div class="step"><div class="step-num">9</div><div class="step-content"><div class="step-title">Disk usage sunburst</div><div class="step-desc"><strong>💾</strong> tab: interactive radial chart showing space consumption. Hover for details.</div></div></div>
+<div class="step"><div class="step-num">10</div><div class="step-content"><div class="step-title">File lifecycle</div><div class="step-desc"><strong>📈</strong> tab: stacked bar chart of events over 24 hours, plus top-20 most active files.</div></div></div>
+
+<h2>5. Anomaly Alerts</h2>
+<div class="step"><div class="step-num">11</div><div class="step-content"><div class="step-title">Automatic detection</div><div class="step-desc">DirPulse monitors for large files, rapid deletions, event storms, and suspicious files. Alerts appear as toasts and in <strong>🔔 Alert History</strong>.</div></div></div>
+
+<h2>6. Automation Triggers</h2>
+<div class="step"><div class="step-num">12</div><div class="step-content"><div class="step-title">Create a trigger</div><div class="step-desc">Go to <strong>⚡ Triggers</strong>. Enter a pattern (<code>*.csv</code>), optional directory, and a command. Use <code>$DIRPULSE_FILE</code> in the command.</div></div></div>
+
+<h2>7. SSH Remote</h2>
+<div class="step"><div class="step-num">13</div><div class="step-content"><div class="step-title">Connect to a remote host</div><div class="step-desc">Click <strong>+</strong> next to "🌐 Remote". Enter host, username, and credentials. Click <strong>Connect</strong>.</div></div></div>
+<div class="step"><div class="step-num">14</div><div class="step-content"><div class="step-title">Browse & tail remote files</div><div class="step-desc">Click <strong>Browse</strong> to navigate. Click folders to enter. Click files to see their tail.</div></div></div>
+
+<h2>8. Keyboard Shortcuts</h2>
+<p><code>/</code> — focus search. <code>R</code> — refresh. <code>Ctrl+B</code> — toggle sidebar. <code>Escape</code> — close modals.</p>
+</body></html>
